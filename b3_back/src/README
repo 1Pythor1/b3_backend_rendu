@@ -1,0 +1,53 @@
+Observation:
+
+GET '/api/species/:id/observations'
+:id = Un id d'espèce
+
+GET '/api/species/:id/observations/pending'
+:id = Un id d'espèce
+
+GET '/api/species/:id/observations/cancelled'
+:id = Un id d'espèce
+
+POST '/api/observations'
+json: {
+    "speciesId": string "un_id_espece",
+    "description": string "la description",
+    "authId": string "le token crypter"
+}
+
+POST '/api/observations/:id/validate'
+:id = id d'observation
+json: {    
+    "id": string "le token crypter"
+}
+
+Species:
+GET '/api/species'
+
+GET '/api/species/:id'
+
+POST '/api/species'
+json: {
+    "name": string "le nom",
+    "authId": string "le token crypter"
+}
+
+
+User:
+POST '/register'
+json: {
+    "email": string "le nom",
+    "username": string "le token crypter",
+    "password": string,
+    "role": int,
+    "reputation": int,
+}
+
+GET '/login'
+json: {
+    "login": string,
+    "password": string,
+}
+
+
